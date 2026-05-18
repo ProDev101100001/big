@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViperOS Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@400;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0A0A0F;--bg2:#111118;--green:#00FF88;--purple:#7B61FF;--text:#E8E8F0;--muted:#6B6B80;--error:#FF4466;--r:14px}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06060a;font-family:Inter,sans-serif;color:var(--text)}
+    .phone{width:390px;height:844px;position:relative;overflow:hidden;border-radius:34px;background:var(--bg);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px #1a1a25 inset}
+    .screen{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:scale(1.02)}
+    .screen.active{opacity:1;pointer-events:auto;transform:scale(1)}
+    .glass{background:rgba(17,17,24,.52);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r)}
+    .mono{font-family:'JetBrains Mono',monospace}.arabic{font-family:'IBM Plex Arabic',sans-serif}
+
+    #boot{background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+    .viper-logo{width:88px;height:88px;filter:drop-shadow(0 0 15px rgba(0,255,136,.9));animation:pulse 1.6s infinite}
+    @keyframes pulse{50%{transform:scale(1.04);filter:drop-shadow(0 0 28px rgba(0,255,136,.95))}}
+    .boot-title{font-weight:800;letter-spacing:.22em}.load{width:250px;height:8px;border-radius:99px;background:#12121a;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#00ff88,#66ffc2);box-shadow:0 0 18px var(--green)}
+    .boot-log{font:600 12px 'JetBrains Mono',monospace;color:#6efec2;line-height:1.8}
+
+    #lock{background:radial-gradient(130% 75% at 50% 0%,#242436 0%,#0b0b12 58%,#050509 100%);padding:84px 26px 40px;display:flex;flex-direction:column;justify-content:space-between}
+    .clockWrap{text-align:center}.time{font-size:72px;font-weight:700;line-height:1}.date{font-size:16px;color:var(--muted);margin-top:10px}
+    .cliBtn{width:100%;padding:16px 18px;border:1px solid rgba(0,255,136,.7);color:#95ffd1;background:rgba(0,255,136,.08);border-radius:999px;font:700 17px 'JetBrains Mono';box-shadow:0 0 22px rgba(0,255,136,.24)}
+
+    #home{background:linear-gradient(180deg,#0f1020,#090910 58%,#08080f);padding:14px}
+    .status{display:flex;justify-content:space-between;font-weight:600;font-size:12px;padding:2px 2px 10px}
+    .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:6px 2px 0}
+    .app{display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none}.icon{width:60px;height:60px;border-radius:14px;background:#121222;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08)} .name{font-size:11px;color:#c7c7d8}
+    .icon svg{width:28px;height:28px}
+    .search{margin:16px 0 10px;padding:13px 16px;color:#88f8c8;font:600 14px 'JetBrains Mono'}
+    .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px}
+    .edge-trig{position:absolute;right:0;top:160px;height:130px;width:3px;background:var(--green);box-shadow:0 0 14px var(--green)}
+
+    #edgePanel{position:absolute;right:-84%;top:0;height:100%;width:84%;background:rgba(10,10,15,.82);backdrop-filter:blur(24px);transition:right .35s;padding:22px 16px;z-index:40}
+    #edgePanel.open{right:0}.panelTitle{font-weight:700;margin:8px 0 10px}.chip{padding:10px 12px;background:#161622;border:1px solid #2a2a38;border-radius:10px;margin:6px 0;font-size:13px}
+    .cliMini{position:absolute;left:16px;right:16px;bottom:20px}
+
+    #quick{position:absolute;inset:0;background:rgba(6,6,10,.52);z-index:30;display:none;padding:74px 14px 12px}
+    #quick.show{display:block}.qs{padding:14px}.tog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tg{padding:12px;border-radius:12px;text-align:center;background:#151526;border:1px solid #2a2a37;font-size:12px}.tg.on{border-color:rgba(0,255,136,.6);box-shadow:0 0 14px rgba(0,255,136,.22);color:#9dffcf}
+    .sl{margin:12px 0} input[type=range]{width:100%}
+    #monitor{display:none;margin-top:10px;padding:14px;border:1px solid rgba(0,255,136,.33);font:13px 'JetBrains Mono';color:#84ffc7} #monitor.show{display:block}
+    .mrow{display:flex;justify-content:space-between;margin:8px 0}.meter{height:8px;background:#1a1a24;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#00ff88,#7B61FF)}
+
+    #cli{position:absolute;inset:0;background:#000;color:#00ff88;z-index:60;display:none;padding:12px 14px;font:14px 'JetBrains Mono'} #cli.show{display:block}
+    .termOut{height:92%;overflow:auto;white-space:pre-wrap}.in{display:flex;align-items:center;gap:8px}.prompt{color:#66ffbc}.termInput{flex:1;background:transparent;border:0;color:#00ff88;font:14px 'JetBrains Mono';outline:none}
+
+    .menu{position:absolute;z-index:50;display:none;padding:8px;min-width:140px}.menu button{width:100%;margin:4px 0;padding:9px;background:#151521;color:#e8e8f0;border:1px solid #2d2d3d;border-radius:10px;text-align:left}
+    #passModal,#privacy,#about{position:absolute;inset:0;display:none;z-index:55;background:rgba(0,0,0,.55)}
+    .card{margin:170px 22px 0;padding:16px}.inpt{width:100%;padding:12px;background:#0f0f18;border:1px solid #2b2b3a;color:#fff;border-radius:10px}
+    .btn{margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid #2b2b3a;background:#171727;color:#fff}
+    .ghostOn .status{color:#ff8da4}.blocked{display:none;margin-top:8px;color:#ff9db2;font-size:13px}.ghostOn .blocked{display:block}
+    .aboutWrap{padding:90px 24px;text-align:center}.small{color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <section class="screen active" id="boot"><svg class="viper-logo" viewBox="0 0 120 120"><path fill="#00FF88" d="M60 6c-21 0-38 15-38 34 0 22 16 30 35 36 14 4 17 8 17 15 0 8-6 13-15 13-9 0-16-5-20-12L22 99c7 12 21 19 37 19 21 0 35-14 35-31 0-18-11-25-32-32-14-4-20-8-20-18 0-7 6-12 16-12 9 0 16 4 21 12l17-9C87 14 75 6 60 6z"/></svg><div class="boot-title">VIPER OS</div><div class="load"><div class="bar" id="bootBar"></div></div><div class="boot-log" id="bootLog">INIT_KERNEL ...</div></section>
+  <section class="screen" id="lock"><div class="clockWrap"><div class="time" id="lockTime"></div><div class="date" id="lockDate"></div></div><button class="cliBtn" id="lockCli">&gt; CLI_</button></section>
+  <section class="screen" id="home"><div class="status"><span id="stTime">09:41</span><span id="stRight">📶  5G   🔋89%</span></div><div class="icons" id="apps"></div><div class="search glass">&gt; search_</div><div class="glass dock" id="dock"></div><div class="edge-trig" id="edgeTrig"></div></section>
+  <aside id="edgePanel"><div class="panelTitle">Recent</div><div id="recent"></div><div class="panelTitle">Quick</div><div id="quickApps"></div><button class="cliBtn cliMini" id="edgeCli">&gt; CLI_</button></aside>
+  <section id="quick"><div class="glass qs"><div class="tog" id="toggles"></div><div class="sl mono">Brightness <input type="range" min="10" max="100" value="68"></div><div class="sl mono">Volume <input type="range" min="0" max="100" value="52"></div><div class="small mono">Swipe left for System Monitor</div></div><div id="monitor" class="glass"><div>&gt; VIPER_SYS_MONITOR</div><div class="mrow"><span>CPU</span><span id="cpuTxt"></span></div><div class="meter"><div class="fill" id="cpu"></div></div><div class="mrow"><span>RAM</span><span id="ramTxt"></span></div><div class="meter"><div class="fill" id="ram"></div></div><div class="mrow"><span>Storage</span><span id="stoTxt"></span></div><div class="meter"><div class="fill" id="sto"></div></div><div class="mrow"><span>Battery</span><span id="batTxt"></span></div><div class="meter"><div class="fill" id="bat"></div></div><div class="small mono" id="net"></div><div class="small mono" id="tmp"></div><div class="small mono">IP 192.168.0.66 _</div></div></section>
+  <section id="cli"><div>ViperOS v1.0 — user@viper:~$</div><div class="termOut" id="termOut"></div><div class="in"><span class="prompt">$</span><input class="termInput" id="termInput"></div></section>
+  <div class="menu glass" id="menu"><button>Pin</button><button>Hide</button><button>Lock</button><button>Uninstall</button></div>
+  <div id="passModal"><div class="card glass"><div class="mono">Enter Viper Password</div><input class="inpt" id="pwd" type="password"><button class="btn" id="pwdGo">Unlock</button><div id="pwdMsg" class="small"></div></div></div>
+  <section id="privacy"><div class="aboutWrap"><h2>Privacy Mode</h2><button class="cliBtn" id="ghostToggle">GHOST MODE: OFF</button><div class="blocked">Blocked sensors: Camera, Mic, GPS, Gyroscope, Bluetooth scan.</div><button class="btn" onclick="closeOverlay('privacy')">Back</button></div></section>
+  <section id="about"><div class="aboutWrap"><svg id="aboutLogo" class="viper-logo" viewBox="0 0 120 120"><path fill="#00FF88" d="M60 6c-21 0-38 15-38 34 0 22 16 30 35 36 14 4 17 8 17 15 0 8-6 13-15 13-9 0-16-5-20-12L22 99c7 12 21 19 37 19 21 0 35-14 35-31 0-18-11-25-32-32-14-4-20-8-20-18 0-7 6-12 16-12 9 0 16 4 21 12l17-9C87 14 75 6 60 6z"/></svg><h2>VIPER OS v1.0.0</h2><div class="small">Built on AOSP | Linux Kernel 6.x</div><div class="small">Developed by ViperOS</div><div class="small mono" id="egg"></div><button class="btn" onclick="closeOverlay('about')">Back</button></div></section>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')], show=id=>screens.forEach(s=>s.classList.toggle('active',s.id===id));
+const apps=[['Phone','📞'],['Messages','💬'],['Viper Browser','🕸️'],['Camera','📷'],['VS Code','</>'],['Viper Tools','🛠️'],['Settings','⚙️'],['Play Store','▶️'],['Gallery','🖼️'],['Calculator','🧮'],['Clock','⏰'],['Contacts','👥']];
+const appWrap=document.getElementById('apps'),dock=document.getElementById('dock'); let recent=[];
+apps.forEach(([n,i],idx)=>{const a=document.createElement('div');a.className='app';a.innerHTML=`<div class='icon'>${i}</div><div class='name'>${n}</div>`;a.onpointerdown=e=>{a.t=setTimeout(()=>openMenu(e,a),420)};a.onpointerup=()=>clearTimeout(a.t);a.onclick=()=>openApp(n);appWrap.append(a);if(idx<4)dock.append(a.cloneNode(true));});
+function openApp(n){if(!recent.includes(n))recent.unshift(n);recent=recent.slice(0,4);renderEdge();if(n==='Settings')openOverlay('about');if(n==='Viper Tools')openOverlay('privacy');}
+function renderEdge(){recentEl.innerHTML=recent.map(r=>`<div class='chip'>${r}</div>`).join('')||'<div class="small">No recent apps</div>';}
+const recentEl=document.getElementById('recent');document.getElementById('quickApps').innerHTML=['Phone','Browser','Settings'].map(x=>`<div class='chip'>${x}</div>`).join('');
+function openMenu(e,a){const m=menu;m.style.display='block';m.style.left=(e.clientX-90)+'px';m.style.top=(e.clientY-10)+'px';}
+phone.onclick=()=>menu.style.display='none';
+
+const b=document.getElementById('bootBar'),log=document.getElementById('bootLog');let p=0;const msgs=['SECURITY_CHECK ✓','ENCRYPTION ✓','SYSTEM_READY ✓'];
+const bi=setInterval(()=>{p+=6;b.style.width=p+'%';if(p===30)log.textContent=msgs[0];if(p===60)log.textContent=msgs[0]+'\n'+msgs[1];if(p>=100){log.textContent=msgs.join('\n');clearInterval(bi);setTimeout(()=>show('lock'),650)}},110);
+function tick(){const d=new Date(),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});lockTime.textContent=t;stTime.textContent=t;lockDate.textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});} tick(); setInterval(tick,1000);
+
+let sy=0;phone.addEventListener('touchstart',e=>sy=e.touches[0].clientY);phone.addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-sy;if(document.getElementById('lock').classList.contains('active') && dy<-70)show('home');if(document.getElementById('home').classList.contains('active')&&dy>70)quick.classList.add('show');if(quick.classList.contains('show')&&dy<-60)quick.classList.remove('show')});
+let sx=0;phone.addEventListener('touchstart',e=>sx=e.touches[0].clientX);phone.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(dx<-50&&quick.classList.contains('show'))monitor.classList.add('show');if(dx<-35&&e.changedTouches[0].clientX>340)edgePanel.classList.add('open');if(dx>45)edgePanel.classList.remove('open')});
+edgeTrig.onclick=()=>edgePanel.classList.add('open');
+
+const tgs=['WiFi','Bluetooth','Flashlight','Sound','Night','Airplane'];toggles.innerHTML=tgs.map((t,i)=>`<div class='tg ${i<2?'on':''}'>${t}</div>`).join('');toggles.onclick=e=>e.target.classList.toggle('on');
+function sim(){const cpu=20+Math.random()*65,ram=3+Math.random()*5,sto=64+Math.random()*140,bat=35+Math.random()*60;setBar('cpu',cpu);cpuTxt.textContent=cpu.toFixed(0)+'%';setBar('ram',ram*10);ramTxt.textContent=ram.toFixed(1)+' GB';setBar('sto',sto/2);stoTxt.textContent=sto.toFixed(0)+' GB';setBar('bat',bat);batTxt.textContent=bat.toFixed(0)+'%';net.textContent=`NET ↑${(Math.random()*20).toFixed(1)}MB/s ↓${(Math.random()*70).toFixed(1)}MB/s`;tmp.textContent='TEMP '+(41+Math.random()*22).toFixed(1)+'°C';}
+const setBar=(id,v)=>document.getElementById(id).style.width=Math.min(100,v)+'%'; sim(); setInterval(sim,1200);
+
+function openCLI(){cli.classList.add('show');termInput.focus();} lockCli.onclick=()=>passModal.style.display='block'; edgeCli.onclick=openCLI;
+pwdGo.onclick=()=>{if(pwd.value==='viper'){passModal.style.display='none';openCLI();show('home')}else pwdMsg.textContent='ACCESS DENIED';};
+termInput.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=termInput.value.trim();termOut.textContent+=`\n$ ${c}\n`;const map={help:'help, clear, whoami, sysinfo, exit',whoami:'viper_user',sysinfo:'ViperOS v1.0 | Kernel 6.x | SecureBoot: ON',exit:'closing...'};if(c==='clear')termOut.textContent=''; else termOut.textContent+=(map[c]||'command not found')+'\n'; if(c==='exit')setTimeout(()=>cli.classList.remove('show'),300);termInput.value='';termOut.scrollTop=1e9;});
+function openOverlay(id){document.getElementById(id).style.display='block'} function closeOverlay(id){document.getElementById(id).style.display='none'}
+let ghost=false;ghostToggle.onclick=()=>{ghost=!ghost;ghostToggle.textContent='GHOST MODE: '+(ghost?'ON':'OFF');phone.classList.toggle('ghostOn',ghost)};
+let taps=0;aboutLogo.onclick=()=>{if(++taps===7)egg.textContent='DEVELOPER MODE UNLOCKED';};
+</script>
+</body>
+</html>
