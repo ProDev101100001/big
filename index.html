@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <title>POWR | باور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" aria-label="تطبيق باور التجريبي">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="POWR الصفحة الرئيسية">POWR</a>
+      </header>
+
+      <main id="home" class="screen home-screen">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__media" role="img" aria-label="صانع محتوى باور داخل استوديو مظلم"></div>
+          <div class="hero__shade"></div>
+          <div class="hero__filters" aria-label="تصنيفات البطل">
+            <button class="filter-pill">برامج</button>
+            <button class="filter-pill">مباريات</button>
+          </div>
+          <div class="hero__content">
+            <p class="eyebrow">جديد</p>
+            <h1 id="hero-title">غرفة باور</h1>
+            <p class="meta">حواري · فريق باور</p>
+            <p class="hero__copy">جلسات حصرية مع صناع المحتوى، تحديات يومية، وكواليس لا تظهر إلا هنا.</p>
+            <button class="cta" type="button" aria-label="تابع الآن غرفة باور"><span aria-hidden="true">▶</span> تابع الآن</button>
+            <div class="dots" aria-label="مؤشر الشرائح">
+              <span></span><span></span><span class="active"></span><span></span><span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="new-title">
+          <h2 id="new-title">جديد على باور</h2>
+          <div class="rail video-rail" data-render="newVideos"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="originals-title">
+          <h2 id="originals-title">من أعمال باور</h2>
+          <div class="rail video-rail" data-render="originals"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="creators-title">
+          <h2 id="creators-title">صناع المحتوى</h2>
+          <div class="rail creator-rail" data-render="creators"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="laugh-title">
+          <h2 id="laugh-title">هل تريد الضحك؟</h2>
+          <div class="rail video-rail" data-render="comedy"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="gaming-title">
+          <h2 id="gaming-title">بعد العاب</h2>
+          <div class="rail video-rail" data-render="gaming"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="shows-title">
+          <h2 id="shows-title">برامج يحبها الجمهور</h2>
+          <div class="rail poster-rail" data-render="shows"></div>
+        </section>
+      </main>
+
+      <section id="creator" class="screen creator-screen" aria-labelledby="creator-title">
+        <div class="profile-hero">
+          <div class="profile-hero__image" role="img" aria-label="صانع محتوى باور"></div>
+          <div class="profile-hero__shade"></div>
+          <div class="profile-hero__content">
+            <h1 id="creator-title">استوديو فهد</h1>
+            <p class="meta">كوميديا · فهد العتيبي</p>
+            <button class="cta" type="button"><span aria-hidden="true">▶</span> أحدث حلقة</button>
+            <p class="profile-copy">برنامج يومي من باور يجمع المقالب، القصص السريعة، وردود فعل الجمهور على لحظات غير متوقعة.</p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="تصنيفات ملف الصانع">
+          <button class="active">المقاطع</button>
+          <button>البثوث</button>
+          <button>الأخبار</button>
+          <button>السلاسل</button>
+        </nav>
+        <div class="channel-filters" aria-label="فلاتر القنوات">
+          <button class="active">القناة الرئيسية</button>
+          <button>قيمنق</button>
+          <button>+</button>
+        </div>
+        <div class="grid-videos" data-render="profileVideos"></div>
+      </section>
+
+      <section id="player" class="screen player-screen" aria-label="مشغل فيديو باور">
+        <div class="player-video" role="img" aria-label="لقطة فيديو داكنة داخل مشغل باور"></div>
+        <div class="player-overlay">
+          <div class="player-top">
+            <button aria-label="إغلاق">×</button>
+            <h2>التحدي الليلي مع فريق باور</h2>
+            <button aria-label="إرسال للشاشة">▣</button>
+          </div>
+          <div class="player-controls">
+            <button aria-label="رجوع ١٥ ثانية">↺<span>١٥</span></button>
+            <button class="pause" aria-label="إيقاف مؤقت">Ⅱ</button>
+            <button aria-label="تقديم ١٥ ثانية">↻<span>١٥</span></button>
+          </div>
+          <div class="player-bottom">
+            <div class="timeline"><span style="width: 22%"></span></div>
+            <div class="player-time"><span>٠٥:٥٨</span><span>٢٦:٢٢</span></div>
+            <button class="next-button">التالية ▷</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="التنقل السفلي">
+        <a class="active" href="#home"><span aria-hidden="true">⌂</span><b>الرئيسية</b></a>
+        <a href="#player"><span aria-hidden="true">▶</span><b>القصيرة</b></a>
+        <a href="#home"><span aria-hidden="true">⌕</span><b>البحث</b></a>
+        <a href="#creator"><span aria-hidden="true">♟</span><b>المجتمع</b></a>
+        <a href="#creator"><span aria-hidden="true">♙</span><b>حسابي</b></a>
+      </nav>
+    </div>
+
+    <script src="src/main.js" defer></script>
+  </body>
+</html>
