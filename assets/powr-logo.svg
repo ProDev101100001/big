@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">POWR logo</title>
+  <rect width="360" height="180" fill="none"/>
+  <g fill="none" stroke="#B90F1F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 103 C70 86 120 88 137 101 C151 112 130 129 91 132 C72 133 60 129 66 121 C74 110 105 107 147 111" stroke-width="8"/>
+    <path d="M146 121 C154 101 169 91 178 94 C187 98 181 119 166 128 C154 136 145 132 146 121 Z" stroke-width="7"/>
+    <path d="M190 95 C191 116 193 129 201 130 C213 130 225 104 233 91 C238 82 246 80 249 88 C253 99 244 121 251 126 C261 133 282 106 293 91" stroke-width="8"/>
+    <path d="M238 86 C257 70 279 58 294 58 C305 58 307 66 296 76 C283 88 255 96 230 99" stroke-width="7"/>
+    <path d="M281 97 C305 99 329 107 336 119 C342 129 326 133 303 128 C286 125 276 119 279 111 C282 105 291 103 303 104" stroke-width="7"/>
+  </g>
+</svg>

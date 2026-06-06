@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <title>POWR | باور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body data-route="home">
+    <div class="app-shell" aria-label="تطبيق باور">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="POWR الصفحة الرئيسية"><img src="assets/powr-logo.svg" alt="POWR" /></a>
+      </header>
+
+      <main id="home" class="screen home-screen">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__media" role="img" aria-label="صورة برنامج باور الرئيسي"></div>
+          <div class="hero__shade"></div>
+          <div class="hero__content">
+            <p class="eyebrow" id="hero-kicker">جديد</p>
+            <h1 id="hero-title">غرفة باور</h1>
+            <p class="meta" id="hero-meta">حواري · فريق باور</p>
+            <p class="hero__copy" id="hero-copy">جلسات حصرية مع صناع المحتوى، تحديات يومية، وكواليس لا تظهر إلا هنا.</p>
+            <button class="cta cta--wide" type="button" aria-label="تابع الآن"><span aria-hidden="true">▶</span> تابع الآن</button>
+            <div class="dots" aria-label="مؤشر الشرائح" data-dots="hero"></div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="new-title">
+          <h2 id="new-title">جديد على باور</h2>
+          <div class="rail video-rail" data-render="newVideos"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="originals-title">
+          <h2 id="originals-title">من أعمال باور</h2>
+          <div class="rail video-rail" data-render="originals"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="creators-title">
+          <h2 id="creators-title">صناع المحتوى</h2>
+          <div class="rail creator-rail" data-render="creators"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="laugh-title">
+          <h2 id="laugh-title">هل تريد الضحك؟</h2>
+          <div class="rail video-rail" data-render="comedy"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="gaming-title">
+          <h2 id="gaming-title">بعد العاب</h2>
+          <div class="rail video-rail" data-render="gaming"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="shows-title">
+          <h2 id="shows-title">برامج يحبها الجمهور</h2>
+          <div class="rail poster-rail" data-render="shows"></div>
+        </section>
+      </main>
+
+      <section id="shorts" class="screen shorts-screen" aria-labelledby="shorts-title">
+        <div class="short-card">
+          <h1 id="shorts-title">القصيرة</h1>
+          <p>لقطات رأسية سريعة من تحديات باور، المقالب، والقيمنق.</p>
+          <button class="cta"><span>▶</span> شغّل اللقطة</button>
+        </div>
+      </section>
+
+      <section id="search" class="screen search-screen" aria-labelledby="search-title">
+        <div class="screen-head"><h1 id="search-title">البحث</h1></div>
+        <label class="search-box"><span>⌕</span><input type="search" placeholder="ابحث عن برنامج، صانع، أو مقطع" /></label>
+        <div class="search-tags" aria-label="اقتراحات البحث">
+          <button>باور</button><button>قيمنق</button><button>ضحك</button><button>بثوث</button><button>تحديات</button>
+        </div>
+        <section class="content-section"><h2>الأكثر بحثًا</h2><div class="grid-videos" data-render="searchResults"></div></section>
+      </section>
+
+      <section id="community" class="screen community-screen" aria-labelledby="community-title">
+        <div class="screen-head"><h1 id="community-title">المجتمع</h1><p>آخر أخبار باور وتصويتات الجمهور.</p></div>
+        <div class="feed" data-render="community"></div>
+      </section>
+
+      <section id="account" class="screen account-screen" aria-labelledby="account-title">
+        <div class="account-hero">
+          <div class="avatar avatar--large"></div>
+          <h1 id="account-title">حسابي</h1>
+          <p>سجّل دخولك لمتابعة برامجك وحفظ تقدم المشاهدة.</p>
+          <button class="cta cta--wide"><span>▶</span> تسجيل الدخول</button>
+        </div>
+        <div class="settings-list">
+          <a href="#account">قائمتي <span>›</span></a>
+          <a href="#account">سجل المشاهدة <span>›</span></a>
+          <a href="#account">الإشعارات <span>›</span></a>
+          <a href="#account">الإعدادات <span>›</span></a>
+        </div>
+      </section>
+
+      <section id="creator" class="screen creator-screen" aria-labelledby="creator-title">
+        <div class="profile-hero">
+          <div class="profile-hero__image" role="img" aria-label="صانع محتوى باور"></div>
+          <div class="profile-hero__shade"></div>
+          <div class="profile-hero__content">
+            <h1 id="creator-title">استوديو فهد</h1>
+            <p class="meta">كوميديا · فهد العتيبي</p>
+            <button class="cta cta--wide" type="button"><span aria-hidden="true">▶</span> أحدث حلقة</button>
+            <p class="profile-copy">برنامج يومي من باور يجمع المقالب، القصص السريعة، وردود فعل الجمهور على لحظات غير متوقعة.</p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="تصنيفات ملف الصانع">
+          <button class="active" data-tab="clips">المقاطع</button>
+          <button data-tab="streams">البثوث</button>
+          <button data-tab="news">الأخبار</button>
+          <button data-tab="series">السلاسل</button>
+        </nav>
+        <div class="channel-filters" aria-label="فلاتر القنوات">
+          <button class="active">القناة الرئيسية</button><button>قيمنق</button><button>+</button>
+        </div>
+        <div class="tab-panel" data-tab-panel="clips"><div class="grid-videos" data-render="profileVideos"></div></div>
+        <div class="tab-panel" data-tab-panel="streams" hidden><div class="vertical-list" data-render="streams"></div></div>
+        <div class="tab-panel" data-tab-panel="news" hidden><div class="feed" data-render="news"></div></div>
+        <div class="tab-panel" data-tab-panel="series" hidden><div class="rail poster-rail" data-render="series"></div></div>
+      </section>
+
+      <section id="player" class="screen player-screen" aria-label="مشغل فيديو باور">
+        <div class="player-video" role="img" aria-label="لقطة فيديو من باور"></div>
+        <div class="player-overlay">
+          <div class="player-top">
+            <button class="icon-button" aria-label="إغلاق" data-close-player>×</button>
+            <h2>التحدي الليلي مع فريق باور</h2>
+            <button class="icon-button" aria-label="إرسال للشاشة">▣</button>
+          </div>
+          <div class="player-controls">
+            <button aria-label="رجوع ١٥ ثانية"><span class="round-arrow">↺</span><small>١٥</small></button>
+            <button class="pause" aria-label="إيقاف مؤقت">Ⅱ</button>
+            <button aria-label="تقديم ١٥ ثانية"><span class="round-arrow">↻</span><small>١٥</small></button>
+          </div>
+          <div class="player-bottom">
+            <div class="timeline"><span></span></div>
+            <div class="player-time"><span>٠٥:٥٨</span><span>٢٦:٢٢</span></div>
+            <button class="next-button">التالية ▷</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="التنقل السفلي">
+        <a class="active" href="#home" data-nav="home"><span aria-hidden="true">⌂</span><b>الرئيسية</b></a>
+        <a href="#shorts" data-nav="shorts"><span aria-hidden="true">▶</span><b>القصيرة</b></a>
+        <a href="#search" data-nav="search"><span aria-hidden="true">⌕</span><b>البحث</b></a>
+        <a href="#community" data-nav="community"><span aria-hidden="true">♟</span><b>المجتمع</b></a>
+        <a href="#account" data-nav="account"><span aria-hidden="true">♙</span><b>حسابي</b></a>
+      </nav>
+    </div>
+    <script src="src/main.js" defer></script>
+  </body>
+</html>
