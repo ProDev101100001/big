@@ -1,0 +1,10 @@
+{
+  "name": "powr-platform-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POWR Arabic RTL streaming platform prototype based on the provided design brief.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "check": "node --check src/main.js"
+  }
+}
